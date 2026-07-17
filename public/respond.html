@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: var(--sv-font, system-ui, -apple-system, "Segoe UI", sans-serif);
+      background: var(--sv-bg, #f7f7f8);
+      color: var(--sv-text, #1f2430);
+      display: flex; justify-content: center;
+      font-size: 16px; line-height: 1.5;
+    }
+    .shell { width: 100%; max-width: 680px; padding: 28px 18px 80px; }
+    .logo { max-height: 56px; margin-bottom: 14px; display: block; }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    .desc { opacity: 0.75; margin: 0 0 22px; }
+    .progress { height: 6px; background: rgba(0,0,0,0.08); border-radius: 3px; margin-bottom: 24px; overflow: hidden; }
+    .progress > div { height: 100%; background: var(--sv-primary, #00bf6f); border-radius: 3px; transition: width .3s; }
+    .q {
+      background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 14px;
+    }
+    @media (prefers-color-scheme: dark) { .q { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); } }
+    .q h3 { margin: 0 0 4px; font-size: 17px; }
+    .q .qdesc { font-size: 14px; opacity: 0.7; margin: 0 0 10px; }
+    .q .req { color: #d03b3b; }
+    .q .error { color: #d03b3b; font-size: 13.5px; margin-top: 8px; font-weight: 600; }
+    label.choice {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 6px 0;
+      border: 1.5px solid rgba(0,0,0,0.12); border-radius: 9px; cursor: pointer;
+    }
+    label.choice:hover { border-color: var(--sv-primary, #00bf6f); }
+    label.choice.on { border-color: var(--sv-primary, #00bf6f); background: color-mix(in srgb, var(--sv-primary, #00bf6f) 8%, transparent); }
+    input[type=text], input[type=email], input[type=number], input[type=date], textarea, select {
+      font: inherit; width: 100%; padding: 10px 12px; border: 1.5px solid rgba(0,0,0,0.15);
+      border-radius: 9px; background: transparent; color: inherit;
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--sv-primary, #00bf6f); outline-offset: -1px; }
+    .scale { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scale button {
+      font: inherit; min-width: 42px; padding: 9px 0; border: 1.5px solid rgba(0,0,0,0.15);
+      background: transparent; color: inherit; border-radius: 9px; cursor: pointer; font-weight: 600;
+    }
+    .scale button:hover { border-color: var(--sv-primary, #00bf6f); }
+    .scale button.on { background: var(--sv-primary, #00bf6f); color: #fff; border-color: transparent; }
+    .scale-labels { display: flex; justify-content: space-between; font-size: 12.5px; opacity: 0.65; margin-top: 5px; }
+    .stars { display: flex; gap: 4px; font-size: 30px; cursor: pointer; user-select: none; }
+    .stars span { opacity: 0.3; transition: opacity .1s; }
+    .stars span.on { opacity: 1; }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.matrix th, table.matrix td { padding: 8px 6px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    table.matrix td:first-child, table.matrix th:first-child { text-align: left; }
+    .matrix-scroll { overflow-x: auto; }
+    .rank-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 6px 0;
+      border: 1.5px solid rgba(0,0,0,0.12); border-radius: 9px; background: inherit;
+    }
+    .rank-item .n { font-weight: 700; min-width: 22px; color: var(--sv-primary, #00bf6f); }
+    .rank-item button { font: inherit; border: none; background: none; cursor: pointer; padding: 2px 7px; color: inherit; opacity: .6; }
+    .rank-item button:hover { opacity: 1; }
+    .navbtns { display: flex; gap: 10px; justify-content: space-between; margin-top: 20px; }
+    button.nav {
+      font: inherit; font-weight: 600; padding: 12px 28px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid rgba(0,0,0,0.15); background: transparent; color: inherit;
+    }
+    button.nav.primary { background: var(--sv-primary, #00bf6f); color: #fff; border-color: transparent; }
+    button.nav.primary:hover { filter: brightness(1.06); }
+    .done { text-align: center; padding: 60px 10px; }
+    .done .big { font-size: 52px; }
+    .comment { margin-top: 10px; }
+    .comment textarea { min-height: 56px; }
+    .footer-brand { text-align: center; font-size: 12.5px; opacity: 0.5; margin-top: 30px; }
+    input[type=range] { width: 100%; accent-color: var(--sv-primary, #00bf6f); }
+    .slider-val { font-weight: 700; font-size: 20px; text-align: center; color: var(--sv-primary, #00bf6f); }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell"><p style="opacity:.6">Loading survey…</p></div>
+  <script src="/respond.js"></script>
+</body>
+</html>

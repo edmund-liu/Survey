@@ -1,0 +1,17 @@
+{
+  "name": "surveyforge",
+  "version": "1.0.0",
+  "description": "Enterprise survey platform: SurveyMonkey-class builder & distribution with Zonka-style CX metrics, workflows and line-level reporting. Zero runtime dependencies.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "seed": "node server/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
